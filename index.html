@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antropofágica — Editora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE7D6;
+    --ink: #1A1208;
+    --ink-mid: #3D3020;
+    --ink-light: #6B5B3E;
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --gold: #B8860B;
+    --gold-light: #F0C040;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE TEXTURE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26, 18, 8, 0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--cream) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red) !important; color: var(--cream) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-light);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(26,18,8,0.3);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(26,18,8,0.06) 39px,
+        rgba(26,18,8,0.06) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(26,18,8,0.06) 39px,
+        rgba(26,18,8,0.06) 40px
+      );
+  }
+
+  .hero-books {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 1rem;
+    transform: rotate(-3deg);
+  }
+
+  .book-spine {
+    width: 60px;
+    height: 220px;
+    border-radius: 2px 6px 6px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 4px 4px 12px rgba(26,18,8,0.25);
+    transition: transform 0.3s;
+  }
+
+  .book-spine:hover { transform: translateY(-8px) rotate(2deg); }
+
+  .book-spine-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.5rem;
+    text-align: center;
+  }
+
+  .book-1 { background: var(--ink); height: 200px; }
+  .book-1 .book-spine-text { color: var(--gold-light); }
+  .book-2 { background: var(--red); height: 240px; }
+  .book-2 .book-spine-text { color: var(--cream); }
+  .book-3 { background: #4A3728; height: 190px; }
+  .book-3 .book-spine-text { color: var(--cream); }
+  .book-4 { background: #2C3E50; height: 260px; }
+  .book-4 .book-spine-text { color: var(--gold-light); }
+  .book-5 { background: #5D4037; height: 210px; }
+  .book-5 .book-spine-text { color: var(--cream); }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 3rem 4rem;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: rgba(26,18,8,0.15); }
+  .divider-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--red);
+    font-style: italic;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ===== MANIFESTO ===== */
+  .manifesto {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto::before {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    left: 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .manifesto-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .manifesto-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .manifesto-body {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.9;
+    max-width: 640px;
+    margin: 0 auto 2rem;
+  }
+
+  .manifesto-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+
+  /* ===== COLECOES ===== */
+  .colecoes { background: var(--white); }
+
+  .colecoes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .colecao-card {
+    border: 1px solid rgba(26,18,8,0.12);
+    padding: 2rem;
+    border-radius: 2px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .colecao-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .colecao-card.primary::before { background: var(--red); }
+  .colecao-card.secondary::before { background: var(--ink); }
+  .colecao-card.tertiary::before { background: var(--gold); }
+
+  .colecao-card:hover {
+    box-shadow: 0 8px 32px rgba(26,18,8,0.1);
+    transform: translateY(-2px);
+  }
+
+  .colecao-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .badge-primary { background: rgba(192,57,43,0.1); color: var(--red); }
+  .badge-secondary { background: rgba(26,18,8,0.08); color: var(--ink-mid); }
+  .badge-tertiary { background: rgba(184,134,11,0.1); color: var(--gold); }
+
+  .colecao-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .colecao-desc {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .colecao-features {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .colecao-features li {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(26,18,8,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .colecao-features li::before {
+    content: '→';
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  .colecao-tag {
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+  }
+
+  .diferencial {
+    background: var(--cream);
+  }
+
+  .diferencial-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .diferencial-visual {
+    position: relative;
+  }
+
+  .dif-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dif-box::after {
+    content: '✶';
+    position: absolute;
+    bottom: -1rem;
+    right: 1.5rem;
+    font-size: 8rem;
+    color: rgba(255,255,255,0.04);
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .dif-box-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .dif-box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .dif-box-title em { font-style: italic; color: var(--gold-light); }
+
+  .dif-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .dif-pillar {
+    border-left: 2px solid rgba(240,192,64,0.3);
+    padding-left: 1rem;
+  }
+
+  .dif-pillar-title {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .dif-pillar-desc {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+  }
+
+  .diferencial-float {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--red);
+    padding: 1.2rem 1.5rem;
+    border-radius: 2px;
+    max-width: 200px;
+  }
+
+  .float-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .diferencial-points { list-style: none; }
+
+  .dif-point {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(26,18,8,0.1);
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .dif-point:last-child { border-bottom: none; }
+
+  .dif-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: rgba(192,57,43,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.5rem;
+  }
+
+  .dif-point-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .dif-point-desc {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* ===== COMO FUNCIONA ===== */
+  .como-funciona { background: var(--white); }
+
+  .etapas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .etapas-grid::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(26,18,8,0.15);
+    z-index: 0;
+  }
+
+  .etapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .etapa-num {
+    width: 4rem;
+    height: 4rem;
+    background: var(--cream);
+    border: 1px solid rgba(26,18,8,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .etapa:hover .etapa-num {
+    background: var(--red);
+    color: var(--cream);
+    border-color: var(--red);
+  }
+
+  .etapa-title {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .etapa-desc {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ===== CANAIS ===== */
+  .canais { background: var(--white); }
+
+  .canais-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .canal-card {
+    padding: 2rem;
+    border: 1px solid rgba(26,18,8,0.1);
+    border-radius: 2px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    background: var(--white);
+  }
+
+  .canal-card:hover {
+    border-color: rgba(192,57,43,0.35);
+    box-shadow: 0 4px 16px rgba(26,18,8,0.07);
+    transform: translateY(-2px);
+  }
+
+  .canal-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .canal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .canal-arrow {
+    font-size: 0.75rem;
+    color: var(--red);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: translateX(-4px);
+    margin-left: auto;
+  }
+
+  .canal-card:hover .canal-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .canal-desc {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* ===== ROADMAP ===== */
+  .roadmap { background: var(--cream); }
+
+  .roadmap-phases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .phase-card {
+    padding: 2rem;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-1 {
+    background: var(--red);
+    color: var(--cream);
+  }
+
+  .phase-2 {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .phase-3 {
+    border: 1px solid rgba(26,18,8,0.15);
+    background: var(--white);
+  }
+
+  .phase-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase-3 .phase-label { color: var(--ink-light); opacity: 1; }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .phase-3 .phase-title { color: var(--ink); opacity: 0.5; }
+
+  .phase-items {
+    list-style: none;
+  }
+
+  .phase-items li {
+    font-size: 0.83rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    opacity: 0.85;
+  }
+
+  .phase-3 .phase-items li {
+    border-bottom-color: rgba(26,18,8,0.07);
+    color: var(--ink-mid);
+    opacity: 0.5;
+  }
+
+  .phase-items li:last-child { border-bottom: none; }
+
+  /* ===== CONTATO ===== */
+  .contato {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+
+  .contato .section-label { color: var(--gold-light); }
+
+  .contato .section-title {
+    color: var(--cream);
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .contato-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.6);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .contato-form {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-input {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    background: rgba(245,240,232,0.07);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 2px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input::placeholder { color: rgba(245,240,232,0.3); }
+  .form-input:focus { border-color: rgba(245,240,232,0.4); }
+
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(245,240,232,0.4)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #100D07;
+    color: rgba(245,240,232,0.5);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(245,240,232,0.06);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.7);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-title { animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-subtitle { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-actions { animation: fadeUp 0.7s ease 0.55s both; }
+  .hero-right { animation: fadeUp 0.9s ease 0.3s both; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 1.5rem 3rem; }
+    .hero-left { padding: 2rem 0; }
+    .hero-right { min-height: 260px; }
+    section { padding: 4rem 1.5rem; }
+    .colecoes-grid, .canais-grid, .roadmap-phases { grid-template-columns: 1fr; }
+    .etapas-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .etapas-grid::before { display: none; }
+    .diferencial-inner, .inv-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .contato { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .section-divider { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg class="nav-logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="21" cy="21" r="20" fill="#1A1208"/>
+      <!-- Decorative inner ring -->
+      <circle cx="21" cy="21" r="17.5" stroke="#B8860B" stroke-width="0.6" fill="none" stroke-dasharray="2 2.4"/>
+      <!-- A letterform - two diagonal strokes + crossbar -->
+      <path d="M13.5 29 L21 13 L28.5 29" stroke="#F5F0E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M16.2 24.5 L25.8 24.5" stroke="#F5F0E8" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Small gold dot at apex -->
+      <circle cx="21" cy="13" r="1.2" fill="#F0C040"/>
+    </svg>
+    <span class="nav-logo-text">Antropofágica</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#colecoes">Coleções</a></li>
+    <li><a href="#diferencial">Diferencial</a></li>
+    <li><a href="#como-publicar">Como publicar</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contato" class="nav-cta">Submeter manuscrito</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Editora Independente · Brasil</div>
+    <h1 class="hero-title">
+      Devoramos<br>
+      o que há de <em>melhor</em><br>
+      no pensamento.
+    </h1>
+    <p class="hero-subtitle">
+      Uma editora independente que acredita na força das ideias, no valor do objeto livro e numa relação honesta entre quem escreve, quem publica e quem lê.
+    </p>
+    <div class="hero-actions">
+      <a href="#colecoes" class="btn-primary">Explorar catálogo</a>
+      <a href="#como-publicar" class="btn-ghost">Publicar com a gente</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-books">
+      <div class="book-spine book-1">
+        <span class="book-spine-text">Breves Introduções</span>
+      </div>
+      <div class="book-spine book-2">
+        <span class="book-spine-text">Filosofia Política</span>
+      </div>
+      <div class="book-spine book-3">
+        <span class="book-spine-text">Teoria Crítica</span>
+      </div>
+      <div class="book-spine book-4">
+        <span class="book-spine-text">Literaturas</span>
+      </div>
+      <div class="book-spine book-5">
+        <span class="book-spine-text">Estudos Culturais</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <div class="manifesto-inner">
+    <div class="section-label" style="color: rgba(240,192,64,0.7); text-align:center; margin-bottom:2rem;">Manifesto</div>
+    <p class="manifesto-quote">
+      "Só me interessa o que não é meu. Lei do homem. Lei do antropófago."
+    </p>
+    <p class="manifesto-body">
+      Oswald de Andrade nos ensinou que devorar o outro — suas ideias, suas formas, seus saberes — não é plágio: é criação. A Antropofágica nasce desse espírito: absorver o melhor da produção intelectual brasileira e mundial, transformá-lo em livros acessíveis e devolvê-lo ao mundo.
+    </p>
+    <p class="manifesto-body">
+      Queremos livros bem feitos, com preços que não assustam, e uma relação justa com quem escreve. Publicar deveria ser o começo de algo — não o fim de uma negociação.
+    </p>
+    <div class="manifesto-signature">— A Editora Antropofágica</div>
+  </div>
+</div>
+
+<!-- COLEÇÕES -->
+<section class="colecoes" id="colecoes">
+  <div class="section-label">Catálogo</div>
+  <h2 class="section-title">Três linhas editoriais,<br>uma editora.</h2>
+  <p style="color: var(--ink-light); max-width: 560px; margin-bottom: 1rem;">Do bolso ao doutorado: publicamos o que merece existir em papel.</p>
+
+  <div class="colecoes-grid">
+    <div class="colecao-card primary">
+      <span class="colecao-badge badge-primary">Coleção principal</span>
+      <h3 class="colecao-title">Breves Introduções</h3>
+      <p class="colecao-desc">Livros de bolso que abrem portas. Cada volume é uma entrada generosa em um campo de conhecimento — seja ele em alta ou injustamente esquecido. Para quem quer começar, aprofundar ou simplesmente ler bem.</p>
+      <ul class="colecao-features">
+        <li>Formato pocket, leve e acessível</li>
+        <li>Papel pólen — confortável para leitura</li>
+        <li>Títulos sobre temas do momento e temas que merecem mais atenção</li>
+        <li>Autores convidados — especialistas que sabem escrever para humanos</li>
+        <li>Venda direta no nosso site, sem intermediários</li>
+        <li>Lucro dividido com o autor</li>
+      </ul>
+      <div class="colecao-tag">⚡ Primeiro produto da editora</div>
+    </div>
+
+    <div class="colecao-card secondary">
+      <span class="colecao-badge badge-secondary">Acadêmico colaborativo</span>
+      <h3 class="colecao-title">Obras Colaborativas</h3>
+      <p class="colecao-desc">Coletâneas e livros organizados, com diagramação padronizada e ISBN. A alternativa justa às editoras predatórias.</p>
+      <ul class="colecao-features">
+        <li>Custo mínimo: ISBN + ficha catalográfica</li>
+        <li>Diagramação padronizada profissional</li>
+        <li>PDF disponível gratuitamente</li>
+        <li>Versão física sob demanda no site</li>
+        <li>Lucro da venda física fica na editora</li>
+        <li>Amplia o catálogo e a reputação</li>
+      </ul>
+      <div class="colecao-tag">📖 Estratégia de catálogo e imagem</div>
+    </div>
+
+    <div class="colecao-card tertiary">
+      <span class="colecao-badge badge-tertiary">Segunda etapa</span>
+      <h3 class="colecao-title">Literatura & Academia</h3>
+      <p class="colecao-desc">Monografias, teses, literatura — publicações de fôlego com capa personalizada e produção editorial completa.</p>
+      <ul class="colecao-features">
+        <li>Capa criada especialmente para a obra</li>
+        <li>Formato maior · maior tiragem</li>
+        <li>Sem PDF público — só físico</li>
+        <li>Lucro dividido com autores</li>
+        <li>Requer catálogo e capital acumulados</li>
+        <li>Abertura por convite ou formulário</li>
+      </ul>
+      <div class="colecao-tag" style="color: var(--gold);">🔒 Em construção — fase 2</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section class="diferencial" id="diferencial">
+  <div class="diferencial-inner">
+    <div>
+      <div class="section-label">Por que a Antropofágica?</div>
+      <h2 class="section-title">Não somos uma editora predatória.</h2>
+      <ul class="diferencial-points">
+        <li class="dif-point">
+          <div class="dif-num">01</div>
+          <div>
+            <div class="dif-point-title">Abertura temática real</div>
+            <div class="dif-point-desc">Publicamos temas do momento <em>e</em> temas esquecidos que não recebem atenção. Isso amplia o público para camadas diferentes de pesquisadores e leitores curiosos.</div>
+          </div>
+        </li>
+        <li class="dif-point">
+          <div class="dif-num">02</div>
+          <div>
+            <div class="dif-point-title">Coleções próprias desde o início</div>
+            <div class="dif-point-desc">Lançar a coleção "Breves Introduções" é um diferencial enorme para uma editora pequena iniciante: direciona esforços, cria identidade e tem mercado comprovado.</div>
+          </div>
+        </li>
+        <li class="dif-point">
+          <div class="dif-num">03</div>
+          <div>
+            <div class="dif-point-title">Relação justa com os autores</div>
+            <div class="dif-point-desc">A galera está acostumada a pagar muito para publicar um PDF que vai parar no Academia.edu. Nós cobramos o mínimo, diagramamos bem e dividimos o lucro da venda física.</div>
+          </div>
+        </li>
+        <li class="dif-point">
+          <div class="dif-num">04</div>
+          <div>
+            <div class="dif-point-title">Digital gratuito + físico pago</div>
+            <div class="dif-point-desc">Para obras colaborativas: o PDF fica acessível, criando boa imagem no meio acadêmico, enquanto a venda do físico gera receita para a editora. Ganha-ganha real.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="diferencial-visual">
+      <div class="dif-box">
+        <div class="dif-box-label">Nossa proposta</div>
+        <div class="dif-box-title">
+          Uma editora que<br>
+          <em>devolve</em> o que<br>
+          recebe.
+        </div>
+        <p style="font-size: 0.85rem; color: rgba(245,240,232,0.6); line-height: 1.8; margin-bottom: 1.5rem;">Publicar não deveria custar uma fortuna para o autor e render tudo para a editora. Queremos construir relações editoriais que façam sentido para todo mundo envolvido.</p>
+        <div class="dif-pillars">
+          <div class="dif-pillar">
+            <div class="dif-pillar-title">Custo justo para quem escreve</div>
+            <div class="dif-pillar-desc">O autor arca com o mínimo necessário — sem cobranças predatórias por cada etapa do processo.</div>
+          </div>
+          <div class="dif-pillar">
+            <div class="dif-pillar-title">Acesso aberto onde faz sentido</div>
+            <div class="dif-pillar-desc">Obras colaborativas acadêmicas ficam disponíveis gratuitamente — porque o conhecimento não deveria ser encarcerado.</div>
+          </div>
+          <div class="dif-pillar">
+            <div class="dif-pillar-title">Livro físico como diferencial real</div>
+            <div class="dif-pillar-desc">Quem quiser ter o objeto nas mãos, pode ter. Sempre tem alguém que prefere o papel.</div>
+          </div>
+        </div>
+      </div>
+      <div class="diferencial-float">
+        <div class="float-text">"Sempre tem alguém que prefere o livro físico."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona" id="como-publicar">
+  <div class="section-label">Processo editorial</div>
+  <h2 class="section-title">Do manuscrito às prateleiras.</h2>
+  <p style="color: var(--ink-light); max-width: 560px;">Processo transparente, sem surpresas e sem cobrar uma fortuna no meio do caminho.</p>
+
+  <div class="etapas-grid">
+    <div class="etapa">
+      <div class="etapa-num">1</div>
+      <div class="etapa-title">Captação</div>
+      <div class="etapa-desc">Convidamos autores ou recebemos propostas pelo site. Para obras colaborativas, contactamos conhecidos do meio acadêmico.</div>
+    </div>
+    <div class="etapa">
+      <div class="etapa-num">2</div>
+      <div class="etapa-title">Revisão</div>
+      <div class="etapa-desc">Revisamos o texto e devolvemos ao autor para aprovação final. Sem pressa, sem atropelo.</div>
+    </div>
+    <div class="etapa">
+      <div class="etapa-num">3</div>
+      <div class="etapa-title">Diagramação</div>
+      <div class="etapa-desc">Aplicamos o template de cada linha editorial. Para obras colaborativas, o padrão reduz custo e tempo.</div>
+    </div>
+    <div class="etapa">
+      <div class="etapa-num">4</div>
+      <div class="etapa-title">Impressão</div>
+      <div class="etapa-desc">Enviamos para a gráfica (Fábrica do Livro). Prazo de 10 dias úteis. Para obras colaborativas, impressão sob demanda.</div>
+    </div>
+    <div class="etapa">
+      <div class="etapa-num">5</div>
+      <div class="etapa-title">Venda & Divulgação</div>
+      <div class="etapa-desc">Disponibilizamos na loja, lançamos pelas redes, lives no YouTube e campanhas de pré-venda.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CANAIS -->
+<section class="canais" id="canais">
+  <div class="section-label">Nossas redes</div>
+  <h2 class="section-title">Estamos aqui. Vem nos encontrar.</h2>
+  <p style="color: var(--ink-light); max-width: 560px; margin-bottom: 0.5rem;">A Antropofágica vive nas redes — acompanhe os lançamentos, bastidores e conversas sobre livros e ideias.</p>
+
+  <div class="canais-grid">
+    <a class="canal-card" href="https://www.instagram.com" target="_blank" rel="noopener">
+      <div class="canal-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="#1A1208" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="4" stroke="#1A1208" stroke-width="1.5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="#1A1208"/>
+        </svg>
+      </div>
+      <h3 class="canal-title">Instagram <span class="canal-arrow">↗</span></h3>
+      <p class="canal-desc">Lançamentos, novos títulos, bastidores da editora e campanhas. É onde a Antropofágica mostra a cara.</p>
+    </a>
+
+    <a class="canal-card" href="https://www.youtube.com" target="_blank" rel="noopener">
+      <div class="canal-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="5" width="20" height="14" rx="4" stroke="#1A1208" stroke-width="1.5"/>
+          <path d="M10 9l5 3-5 3V9z" fill="#1A1208"/>
+        </svg>
+      </div>
+      <h3 class="canal-title">YouTube <span class="canal-arrow">↗</span></h3>
+      <p class="canal-desc">Lives de lançamento com os autores. Alcance nacional — mesmo quem está longe participa do evento.</p>
+    </a>
+
+    <a class="canal-card" href="https://www.tiktok.com" target="_blank" rel="noopener">
+      <div class="canal-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" stroke="#1A1208" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="canal-title">TikTok <span class="canal-arrow">↗</span></h3>
+      <p class="canal-desc">Onde o booktok vive. Resenhas, trechos, provocações — a editora que vai onde os leitores estão.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="section-label">Fases da editora</div>
+  <h2 class="section-title">Passo a passo, sem queimar etapas.</h2>
+
+  <div class="roadmap-phases">
+    <div class="phase-card phase-1">
+      <div class="phase-label">Fase 1 · Agora</div>
+      <h3 class="phase-title">Construir a base</h3>
+      <ul class="phase-items">
+        <li>Lançar "Breves Introduções" (3 títulos)</li>
+        <li>Montar a loja na Nuvemshop</li>
+        <li>Criar presença no Instagram</li>
+        <li>Lives de lançamento no YouTube</li>
+        <li>Construir fluxo editorial interno</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-2">
+      <div class="phase-label">Fase 2 · Crescimento</div>
+      <h3 class="phase-title">Ampliar o catálogo</h3>
+      <ul class="phase-items">
+        <li>Atrair obras colaborativas acadêmicas</li>
+        <li>Oferecer PDF gratuito + físico pago</li>
+        <li>Impressão sob demanda no catálogo</li>
+        <li>Construir imagem no meio acadêmico</li>
+        <li>Acumular capital e reputação</li>
+      </ul>
+    </div>
+
+    <div class="phase-card phase-3">
+      <div class="phase-label">Fase 3 · Consolidação</div>
+      <h3 class="phase-title" style="opacity:0.4; color: var(--ink);">Literatura & grandes obras</h3>
+      <ul class="phase-items">
+        <li>Teses, monografias, inéditos</li>
+        <li>Capas personalizadas por obra</li>
+        <li>Divisão de lucros com autores</li>
+        <li>Exige: nome + catálogo mínimo</li>
+        <li>Formulário aberto para propostas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="section-label">Submissões</div>
+  <h2 class="section-title">Tem um manuscrito? Fale com a gente.</h2>
+  <p class="contato-sub">Seja um convite para "Breves Introduções", uma obra colaborativa ou uma proposta literária — queremos ouvir.</p>
+
+  <div class="contato-form">
+    <div class="form-row">
+      <input type="text" class="form-input" placeholder="Seu nome">
+      <input type="email" class="form-input" placeholder="E-mail">
+    </div>
+    <input type="text" class="form-input" placeholder="Título ou tema da obra">
+    <select class="form-input form-select" style="cursor:pointer;">
+      <option value="" disabled selected style="color: rgba(245,240,232,0.3); background: #1A1208;">Tipo de publicação</option>
+      <option value="introducao" style="background: #1A1208;">Breves Introduções</option>
+      <option value="colaborativo" style="background: #1A1208;">Obra colaborativa acadêmica</option>
+      <option value="literario" style="background: #1A1208;">Literatura</option>
+      <option value="outro" style="background: #1A1208;">Outro</option>
+    </select>
+    <textarea class="form-input" placeholder="Conte-nos sobre a obra: tema, público-alvo, número estimado de páginas, estágio do manuscrito..."></textarea>
+    <button type="button" class="btn-primary" style="width: 100%; padding: 1rem;">Enviar proposta</button>
+    <p style="font-size: 0.78rem; color: rgba(245,240,232,0.35); text-align: center; margin-top: -0.3rem;">Respondemos em até 15 dias úteis.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg width="32" height="32" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" fill="#1A1208"/>
+      <circle cx="21" cy="21" r="17.5" stroke="#B8860B" stroke-width="0.6" fill="none" stroke-dasharray="2 2.4"/>
+      <path d="M13.5 29 L21 13 L28.5 29" stroke="#F5F0E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M16.2 24.5 L25.8 24.5" stroke="#F5F0E8" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="21" cy="13" r="1.2" fill="#F0C040"/>
+    </svg>
+    <span class="footer-name">Editora Antropofágica</span>
+  </div>
+  <div class="footer-copy">© 2025 Editora Antropofágica · Todos os direitos reservados</div>
+</footer>
+
+<script>
+  // Smooth active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.style.color = 'var(--red)';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Simple form submit feedback
+  document.querySelector('.contato-form button').addEventListener('click', function() {
+    this.textContent = '✓ Proposta enviada — retornaremos em breve!';
+    this.style.background = 'var(--gold)';
+    this.disabled = true;
+  });
+</script>
+
+</body>
+</html>
